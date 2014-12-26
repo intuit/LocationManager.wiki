@@ -1,1 +1,1 @@
-Welcome to the LocationManager wiki!
+Welcome to the INTULocationManager wiki!
