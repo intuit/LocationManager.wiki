@@ -4,7 +4,7 @@ Here are the steps to do this:
 
 ### If you're using CocoaPods
 
-You probably don't want to modify the Pods project (and the Pods-INTULocationManager target it contains) because it is regenerated every time you run `pod install`. Instead, you will use a `post_install` hook to have the preprocessor macro automatically added every time you run `pod install`.
+You probably don't want to modify the Pods project (and the Pods-INTULocationManager target it contains) because it is regenerated every time you run `pod install`. Instead, you should use a `post_install` hook to have the preprocessor macro automatically added every time you run `pod install`.
 
 At the end of your `Podfile`, add the following `post_install` hook:
 
