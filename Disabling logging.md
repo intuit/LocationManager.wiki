@@ -3,7 +3,7 @@ By default, in Debug builds only, INTULocationManager will log info to the conso
 Here are the steps to do this:
 
 1. In Xcode, click on your Project
-2. Click on the Target for your App Extension
+2. Click on the Target for your app
 3. Click **Build Settings**
 4. Find (or search) **Preprocessor Macros** under `Apple LLVM 6.0 - Preprocessing`
 5. For all build configurations (Debug & Release) add the macro: `INTU_ENABLE_LOGGING=0`
