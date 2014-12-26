@@ -1,10 +1,12 @@
-By default, in Debug builds only, INTULocationManager will log info to the console when significant events occur. If you'd like to completely disable logging for INTULocationManager, you simply need to define the preprocessor macro `INTU_ENABLE_LOGGING=0` in the Build Settings of your app's target.
+By default, in Debug builds only, INTULocationManager will log info to the console when significant events occur. If you'd like to completely disable logging for INTULocationManager, you simply need to define the preprocessor macro `INTU_ENABLE_LOGGING=0`.
 
 Here are the steps to do this:
 
 ### If you're using CocoaPods
 
-At the end of your Podfile, add the following `post_install` hook:
+You probably don't want to modify the Pods project (and the Pods-INTULocationManager target it contains) because it is regenerated every time you run `pod install`. Instead, you will use a `post_install` hook to have the preprocessor macro automatically added every time you run `pod install`.
+
+At the end of your `Podfile`, add the following `post_install` hook:
 
     post_install do |installer_representation|
       installer_representation.project.targets.each do |target|
@@ -15,6 +17,8 @@ At the end of your Podfile, add the following `post_install` hook:
         end
       end
     end
+
+The above `post_install` hook will define the macro `INTU_ENABLE_LOGGING=0` for every build configuration on the `Pods-INTULocationManager` target.
 
 ### If you've integrated the source code directly into your project
 
