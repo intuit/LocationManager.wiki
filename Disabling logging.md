@@ -2,6 +2,22 @@ By default, in Debug builds only, INTULocationManager will log info to the conso
 
 Here are the steps to do this:
 
+### If you're using CocoaPods
+
+At the end of your Podfile, add the following `post_install` hook:
+
+    post_install do |installer_representation|
+      installer_representation.project.targets.each do |target|
+        if target.name == "Pods-PureLayout"
+          target.build_configurations.each do |config|
+            config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)', 'INTU_ENABLE_LOGGING=0']
+          end
+        end
+      end
+    end
+
+### If you've integrated the source code directly into your project
+
 1. In Xcode, click on your Project
 2. Click on the Target for your app
 3. Click **Build Settings**
