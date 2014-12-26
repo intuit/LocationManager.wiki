@@ -8,7 +8,7 @@ At the end of your Podfile, add the following `post_install` hook:
 
     post_install do |installer_representation|
       installer_representation.project.targets.each do |target|
-        if target.name == "Pods-PureLayout"
+        if target.name == "Pods-INTULocationManager"
           target.build_configurations.each do |config|
             config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)', 'INTU_ENABLE_LOGGING=0']
           end
