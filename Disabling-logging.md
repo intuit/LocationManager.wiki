@@ -18,6 +18,7 @@ post_install do |installer_representation|
     end
   end
 end
+```
 
 The above `post_install` hook will define the macro `INTU_ENABLE_LOGGING=0` for every build configuration on all `INTULocationManager` targets in the generated `Pods` project.
 
