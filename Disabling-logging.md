@@ -8,9 +8,10 @@ You probably don't want to modify the Pods project (and the Pods-INTULocationMan
 
 At the end of your `Podfile`, add the following `post_install` hook:
 
-```
+```ruby
 post_install do |installer_representation|
-  installer_representation.project.targets.each do |target|
+  # NOTE: If you are using a CocoaPods version prior to 0.38, replace `pods_project` with `project` on the below line
+  installer_representation.pods_project.targets.each do |target|
     if target.name.end_with? "INTULocationManager"
       target.build_configurations.each do |config|
         config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = ['$(inherited)', 'INTU_ENABLE_LOGGING=0']
